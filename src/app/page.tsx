@@ -12,7 +12,7 @@ export default function Home() {
   const { currentSong } = useAudio();
 
   return (
-    <main className="min-h-screen w-full bg-[#d1d5db] p-6 lg:p-12 overflow-x-hidden selection:bg-green-500/30">
+    <main className="min-h-screen w-full p-6 lg:p-12 overflow-x-hidden selection:bg-green-500/30">
       <Toaster position="bottom-right" />
       
       <div className="max-w-7xl mx-auto flex flex-col gap-8 h-[calc(100vh-160px)]">

@@ -93,7 +93,7 @@ export const extractMetadata = async (file: File): Promise<MetadataResult> => {
     let coverArt: string | undefined;
     if (metadata.common.picture && metadata.common.picture.length > 0) {
       const picture = metadata.common.picture[0];
-      const blob = new Blob([picture.data], { type: picture.format });
+      const blob = new Blob([new Uint8Array(picture.data)], { type: picture.format });
       coverArt = URL.createObjectURL(blob);
     }
 

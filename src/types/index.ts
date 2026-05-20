@@ -8,6 +8,7 @@ export interface Song {
   file: File;
   url: string;
   addedAt: number;
+  isAnalyzed: boolean;
 }
 
 export interface LyricLine {

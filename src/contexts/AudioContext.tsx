@@ -28,6 +28,7 @@ interface AudioContextType {
   setShuffle: (shuffle: boolean) => void;
   repeat: 'none' | 'one' | 'all';
   setRepeat: (repeat: 'none' | 'one' | 'all') => void;
+  refreshLyrics: () => Promise<void>;
 }
 
 const AudioContext = createContext<AudioContextType | undefined>(undefined);
@@ -103,7 +104,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const loadLyrics = async (song: Song) => {
     setIsLoadingLyrics(true);
-    const data = await fetchLyrics(song.artist, song.title);
+    const data = await fetchLyrics(song.artist, song.title, song.file.name);
     setLyrics(data);
     setIsLoadingLyrics(false);
   };
@@ -193,11 +194,25 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
+  const refreshLyrics = async () => {
+    if (!currentSong) return;
+    setIsLoadingLyrics(true);
+    setLyrics(null);
+    try {
+      const data = await fetchLyrics(currentSong.artist, currentSong.title, currentSong.file.name);
+      setLyrics(data);
+    } catch (e) {
+      console.error("Failed to refresh lyrics:", e);
+    } finally {
+      setIsLoadingLyrics(false);
+    }
+  };
+
   return (
     <AudioContext.Provider value={{
       songs, currentSong, isPlaying, volume, currentTime, duration, lyrics, isLoadingLyrics, queue, recentlyPlayed,
       playSong, togglePlay, nextSong, prevSong, seek, setVolume, addSongs, removeSong,
-      shuffle, setShuffle, repeat, setRepeat
+      shuffle, setShuffle, repeat, setRepeat, refreshLyrics
     }}>
       {children}
     </AudioContext.Provider>

@@ -37,6 +37,7 @@ const UploadZone = () => {
           file,
           url: URL.createObjectURL(file),
           addedAt: Date.now(),
+          isAnalyzed: true,
         };
       })
     );
