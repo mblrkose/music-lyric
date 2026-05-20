@@ -17,13 +17,7 @@ A modern, browser-based local music player built with Next.js and Tailwind CSS.
    npm install
    ```
 
-2. Configure environment variables:
-   Create a .env.local file in the root directory and add your Groq API key:
-   ```env
-   NEXT_PUBLIC_GROQ_API_KEY=your_api_key_here
-   ```
-
-3. Run the development server:
+2. Run the development server:
    ```bash
    npm run dev
    ```
